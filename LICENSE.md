@@ -16,4 +16,4 @@ In short, and without replacing the legal text:
 
 The software is provided "as is", without warranty of any kind. You build and use the lamp at your own risk.
 
-The printable model files are published separately on MakerWorld under their own license.
+The printable model files are published separately on MakerWorld under their own license: https://makerworld.com/en/models/3814163-sound-reactive-heart-lamp-magnetic-faces-esp32

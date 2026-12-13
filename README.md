@@ -4,6 +4,7 @@
 
 Firmware for a 3D-printed, double-sided LED heart lamp that reacts to claps and music. 100 WS2812B LEDs, a Seeed Studio XIAO ESP32-S3 Sense, no app and no cloud: the lamp creates its own Wi-Fi network and serves a control page.
 
+- **3D model and print files: [MakerWorld](https://makerworld.com/en/models/3814163-sound-reactive-heart-lamp-magnetic-faces-esp32)** (Bambu Studio project, 6 plates, PETG)
 - Assembly guide: [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf)
 - The sketch is in [`heart_lamp/`](heart_lamp/)
 
