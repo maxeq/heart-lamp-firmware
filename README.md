@@ -65,3 +65,7 @@ In music mode, three claps switch between the music effects. Claps are ignored f
 - `heart_lamp.ino` — the firmware
 - `page.h` — the control page and LED coordinates, generated
 - `page.html`, `layout.json`, `gen_page.py` — sources of `page.h`. To change the page, edit `page.html` and run `python3 gen_page.py` inside `heart_lamp/`.
+
+## License
+
+CC BY-NC-SA 4.0: free for personal, non-commercial use with credit; modified versions under the same license. Commercial use needs permission from the author. See [LICENSE.md](LICENSE.md).
