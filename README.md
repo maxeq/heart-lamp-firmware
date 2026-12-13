@@ -50,6 +50,25 @@ With arduino-cli:
 
 On the page you can paint single LEDs, choose effects and themes, set speed and brightness, type a text, and save pictures to slots. Settings are stored on the board.
 
+## Control page
+
+![Control page](docs/app/control_page.jpg)
+
+The lamp creates its own Wi-Fi network and serves this page; no app and no internet are needed.
+
+| Tab | What you can do |
+|---|---|
+| **Paint** | Tap single LEDs to paint them, on side A or side B. 12 colours plus a colour picker, *Fill all*, *Surprise me*. |
+| **Themes** | One tap palettes: moods (Lavender, Sunset, Fire, Ocean…) and national flags. |
+| **Effects** | 32 effects: Steady, Breathe, Heartbeat, Tunnel, 3D tunnel, Aurora, Candle, Confetti, Clock, Smiley and more. Music effects (Music, Equalizer, Pulse, Spectrum, Zigzag ♫) follow the sound. *Text* scrolls your own words letter by letter. |
+| **Saved** | Save the current picture to one of 8 slots and load it back. |
+
+Two sliders at the bottom set brightness and speed. The power button switches the lamp on and off. Everything is stored on the board and survives power-off.
+
+| Paint | Themes | Effects | Saved |
+|---|---|---|---|
+| ![](docs/app/app_paint.png) | ![](docs/app/app_themes.png) | ![](docs/app/app_effects.png) | ![](docs/app/app_saved.png) |
+
 ## Claps
 
 | Claps | Action |
