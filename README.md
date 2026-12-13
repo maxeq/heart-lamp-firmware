@@ -1,0 +1,67 @@
+# Heart Lamp firmware
+
+![Sound-reactive heart lamp](docs/lamp.jpg)
+
+Firmware for a 3D-printed, double-sided LED heart lamp that reacts to claps and music. 100 WS2812B LEDs, a Seeed Studio XIAO ESP32-S3 Sense, no app and no cloud: the lamp creates its own Wi-Fi network and serves a control page.
+
+- Assembly guide: [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf)
+- The sketch is in [`heart_lamp/`](heart_lamp/)
+
+Board: Seeed Studio XIAO ESP32-S3 **Sense** (the microphone is on the Sense top board).
+
+## What you need
+
+- Arduino IDE 2.x (or arduino-cli)
+- ESP32 board package by Espressif ("esp32"), version 3.0 or newer, board **XIAO_ESP32S3**
+- Library **Adafruit NeoPixel**
+
+## Before flashing
+
+Open `heart_lamp/heart_lamp.ino` and change the Wi-Fi password of the lamp:
+
+    #define AP_NAME   "Heart Lamp"
+    #define AP_PASS   "heartlamp"     // CHANGE THIS, at least 8 characters
+
+`AP_NAME` is the name of the Wi-Fi network the lamp creates. Anyone who knows the password can control the lamp, so do not keep the default.
+
+## Flashing
+
+1. Connect the XIAO to the computer with a USB-C data cable.
+2. In Arduino IDE choose the board **XIAO_ESP32S3** and the port.
+3. Open `heart_lamp/heart_lamp.ino` and press Upload. `page.h` must stay in the same folder.
+
+With arduino-cli:
+
+    arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 heart_lamp
+    arduino-cli upload -p <port> --fqbn esp32:esp32:XIAO_ESP32S3 heart_lamp
+
+## Wiring
+
+- Pin **D0** → 330 Ω resistor → **DIN** of the LED strip
+- Strip **+5V** and **GND** to the 5 V and GND of the board
+- 1000 µF capacitor (470 µF also works) between +5V and GND at the start of the strip
+- 100 LEDs (WS2812B, 5 V). The firmware limits the strip current to 1 A.
+
+## First start
+
+1. Power the lamp over USB.
+2. On your phone join the Wi-Fi network **Heart Lamp** with the password you set.
+3. The control page opens. If it does not, open `http://192.168.4.1` in the browser.
+
+On the page you can paint single LEDs, choose effects and themes, set speed and brightness, type a text, and save pictures to slots. Settings are stored on the board.
+
+## Claps
+
+| Claps | Action |
+|---|---|
+| 2 | Lamp on or off |
+| 3 | Next effect |
+| 4 | Music mode, and back |
+
+In music mode, three claps switch between the music effects. Claps are ignored for the first few seconds after power-on. The lamp reacts about a second after the last clap. Sensitivity and the microphone switch are on the control page. Sound is processed on the board; it is not stored or sent anywhere.
+
+## Files
+
+- `heart_lamp.ino` — the firmware
+- `page.h` — the control page and LED coordinates, generated
+- `page.html`, `layout.json`, `gen_page.py` — sources of `page.h`. To change the page, edit `page.html` and run `python3 gen_page.py` inside `heart_lamp/`.
